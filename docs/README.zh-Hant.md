@@ -31,7 +31,7 @@
 
 ## 請 Agent 協助安裝（推薦）
 
-npm 尚未發布，以下指令將於發布後生效。目前請使用下方 ZIP。請勿省略 @jinghaow_npm/，無前綴的同名套件屬於其他發布者。
+[查看 npm 套件](https://www.npmjs.com/package/@jinghaow_npm/dsh-session-recycle-bin)。若沒有 dsh 指令，請使用下方 ZIP。請勿省略 @jinghaow_npm/，無前綴的同名套件屬於其他發布者。
 
 ```text
 請將最新版 @jinghaow_npm/dsh-session-recycle-bin 安裝到我的 DSH web profile，使用官方 npm 來源 https://registry.npmjs.org/。先檢查同名或舊版外掛，如有衝突請先詢問我。安裝後檢查版本及設定是否生效，並告訴我如何重新載入。

@@ -29,7 +29,7 @@ The plugin now follows the DSH version. The previous v1.0.0 used a different num
 
 ## Ask an agent to install it (recommended)
 
-The npm release is pending. Use the ZIP below until the commands become available. Keep the @jinghaow_npm/ prefix. The unscoped package belongs to another publisher.
+[View the package on npm](https://www.npmjs.com/package/@jinghaow_npm/dsh-session-recycle-bin). If dsh is unavailable, use the ZIP below. Keep the @jinghaow_npm/ prefix. The unscoped package belongs to another publisher.
 
 ```text
 Install the latest @jinghaow_npm/dsh-session-recycle-bin in my DSH web profile using the official npm registry https://registry.npmjs.org/. Check for older or conflicting plugins first and ask me before resolving conflicts. Verify the installed version and configuration, then tell me how to reload DSH Web.

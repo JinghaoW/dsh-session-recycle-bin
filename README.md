@@ -29,7 +29,7 @@
 
 ## 让 Agent 帮你安装（推荐）
 
-npm 发布待完成，以下命令将在发布后可用。目前请使用下方 ZIP。请勿省略 @jinghaow_npm/，无前缀的同名包属于其他发布者。
+官方 npm 包：[包详情](https://www.npmjs.com/package/@jinghaow_npm/dsh-session-recycle-bin)。没有 dsh 命令时可用下方 ZIP。请勿省略 @jinghaow_npm/，无前缀的同名包属于其他发布者。
 
 ```text
 请把 @jinghaow_npm/dsh-session-recycle-bin 最新版安装到我的 DSH web profile，使用官方 npm 源 https://registry.npmjs.org/。先检查是否有同名或旧版插件，遇到冲突请先询问我。安装后检查插件版本和配置是否生效，告诉我如何重新加载。
