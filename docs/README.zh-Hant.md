@@ -29,19 +29,30 @@
 
 外掛版本號現與 DSH 同步。舊版 v1.0.0 使用不同編號方式。若自動更新略過此版本，請先備份對話，再手動安裝 ZIP。
 
-## 手動安裝
+## 請 Agent 協助安裝（推薦）
+
+npm 尚未發布，以下指令將於發布後生效。目前請使用下方 ZIP。請勿省略 @jinghaow_npm/，無前綴的同名套件屬於其他發布者。
+
+```text
+請將最新版 @jinghaow_npm/dsh-session-recycle-bin 安裝到我的 DSH web profile，使用官方 npm 來源 https://registry.npmjs.org/。先檢查同名或舊版外掛，如有衝突請先詢問我。安裝後檢查版本及設定是否生效，並告訴我如何重新載入。
+```
+
+## 手動安裝與更新
+
+請在已安裝 DSH CLI 的 PowerShell 中執行。更新時重複第一行。
+
+```powershell
+dsh plugin --profile web add @jinghaow_npm/dsh-session-recycle-bin@latest --registry=https://registry.npmjs.org/
+dsh plugin --profile web list @jinghaow_npm/dsh-session-recycle-bin --depth 0
+```
+
+第二行應顯示外掛名稱與版本。重新啟動 DSH Web，在瀏覽器按 Ctrl+Shift+R，確認側邊欄底部出現資源回收筒。若已安裝舊版，請先備份並避免重複啟用。
+
+## 使用 ZIP 安裝
 
 1. 從 [GitHub Releases](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) 下載 `dsh-session-recycle-bin-0.3.0-rc.4.zip`，解壓縮至固定目錄。
 2. 開啟 DSH 的外掛管理頁，選擇新增外掛，指定同時包含 `package.json` 和 `index.js` 的資料夾。
 3. 重新整理頁面，確認側邊欄底部出現 **回收站**。首次使用前請備份重要對話。
-
-## 請 DeepSeek 協助安裝
-
-先解壓縮安裝包。將下方範例路徑改成實際路徑，貼到已啟用 `plugin_manager` 的 DSH 對話中。
-
-> 請檢查 `C:\DSH-Plugins\session-recycle-bin` 內的 package.json，確認套件名稱為 dsh-session-recycle-bin。用 plugin_manager 的 list_bundles 確認是否已安裝。若尚未安裝，用 install_bundle 安裝這個本機目錄，再核對結果。遇到權限或建置指令碼提示時請先詢問我。請勿刪除或移動現有對話。
-
-若沒有外掛管理權限，請依照上方的手動步驟安裝。
 
 ## 如何測試
 

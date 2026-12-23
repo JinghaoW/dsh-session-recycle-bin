@@ -1,8 +1,19 @@
 {
-  "name": "dsh-session-recycle-bin",
+  "name": "@jinghaow_npm/dsh-session-recycle-bin",
   "version": "0.3.0-rc.4",
   "license": "SEE LICENSE IN LICENSE",
-  "private": true,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "latest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JinghaoW/dsh-session-recycle-bin.git"
+  },
+  "homepage": "https://github.com/JinghaoW/dsh-session-recycle-bin#readme",
+  "bugs": "https://github.com/JinghaoW/dsh-session-recycle-bin/issues",
+  "keywords": ["deepseek-harness", "dsh-plugin", "dsh", "recycle-bin", "session-management"],
   "type": "module",
   "scripts": {
     "check": "node --check index.js && node --check lib/session-bin.js && node --check client.js"
@@ -16,11 +27,14 @@
   },
   "files": [
     "index.js",
-    "lib",
+    "lib/session-bin.js",
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
-    "docs",
+    "docs/DETAIL.md",
+    "docs/DISCLAIMER.md",
+    "docs/README*.md",
+    "docs/session-recycle-bin-workflow*.png",
     "icon.svg",
     "README.md",
     "LICENSE",

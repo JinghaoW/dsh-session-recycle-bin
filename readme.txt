@@ -26,7 +26,26 @@ dsh-session-recycle-bin 0.3.0-rc.4 · DeepSeek Harness 插件 · 仅支持 Windo
 和原会话目录，查看宿主日志并核对 meta.json 与 data/。请勿自行添加
 .ready、覆盖原目录或删除临时文件。跨卷复制中断后两侧都可能有数据。
 
-安装与使用
+让 Agent 帮你安装（推荐）
+
+npm 发布待完成，以下命令将在发布后可用。目前请使用下方 ZIP。请勿省略 @jinghaow_npm/，无前缀的同名包属于其他发布者。
+
+
+请把 @jinghaow_npm/dsh-session-recycle-bin 最新版安装到我的 DSH web profile，使用官方 npm 源 https://registry.npmjs.org/。先检查是否有同名或旧版插件，遇到冲突请先询问我。安装后检查插件版本和配置是否生效，告诉我如何重新加载。
+
+
+手动安装与更新
+
+在装有 DSH CLI 的 PowerShell 中执行。更新时重复第一条命令。
+
+
+dsh plugin --profile web add @jinghaow_npm/dsh-session-recycle-bin@latest --registry=https://registry.npmjs.org/
+dsh plugin --profile web list @jinghaow_npm/dsh-session-recycle-bin --depth 0
+
+
+第二条命令应显示插件名和版本。重启 DSH Web，在浏览器按 Ctrl+Shift+R，确认侧栏底部出现「回收站」。如已装旧版，请先备份并避免重复启用。
+
+使用 ZIP 安装与测试
 ----------
 1. 下载 dsh-session-recycle-bin-0.3.0-rc.4.zip 并解压，找到包含 package.json 和 index.js 的目录。
 2. 在 DSH 的「插件」页选择「添加插件」，选中上述目录，刷新页面。

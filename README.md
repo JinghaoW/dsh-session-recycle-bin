@@ -27,19 +27,30 @@
 
 插件版本号现与 DSH 同步。若自动更新跳过此版本，请先备份会话，再手动安装 ZIP。
 
-## 手动安装
+## 让 Agent 帮你安装（推荐）
+
+npm 发布待完成，以下命令将在发布后可用。目前请使用下方 ZIP。请勿省略 @jinghaow_npm/，无前缀的同名包属于其他发布者。
+
+```text
+请把 @jinghaow_npm/dsh-session-recycle-bin 最新版安装到我的 DSH web profile，使用官方 npm 源 https://registry.npmjs.org/。先检查是否有同名或旧版插件，遇到冲突请先询问我。安装后检查插件版本和配置是否生效，告诉我如何重新加载。
+```
+
+## 手动安装与更新
+
+在装有 DSH CLI 的 PowerShell 中执行。更新时重复第一条命令。
+
+```powershell
+dsh plugin --profile web add @jinghaow_npm/dsh-session-recycle-bin@latest --registry=https://registry.npmjs.org/
+dsh plugin --profile web list @jinghaow_npm/dsh-session-recycle-bin --depth 0
+```
+
+第二条命令应显示插件名和版本。重启 DSH Web，在浏览器按 Ctrl+Shift+R，确认侧栏底部出现「回收站」。如已装旧版，请先备份并避免重复启用。
+
+## 使用 ZIP 安装
 
 1. 从 [GitHub Releases](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) 下载 `dsh-session-recycle-bin-0.3.0-rc.4.zip`，解压到固定目录。
 2. 在 DSH 打开 **插件 → 添加插件**，选择同时包含 `package.json` 和 `index.js` 的文件夹。
 3. 刷新页面，检查侧栏底部是否出现 **回收站**。首次使用前请备份重要会话。
-
-## 让 DeepSeek 帮你安装
-
-先解压安装包。把下面的示例路径换成实际路径，复制到已启用 `plugin_manager` 的 DSH 会话中。
-
-> 请检查 `C:\DSH-Plugins\session-recycle-bin` 里的 package.json，确认包名为 dsh-session-recycle-bin。用 plugin_manager 的 list_bundles 检查是否已安装。若未安装，用 install_bundle 安装这个本地目录，再核对安装结果。遇到权限或构建脚本提示时先询问我。请勿删除或移动现有会话。
-
-如果会话没有插件管理权限，请按上面的手动步骤安装。
 
 ## 如何测试
 

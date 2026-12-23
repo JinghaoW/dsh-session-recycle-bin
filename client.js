@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-session-recycle-bin',
+  id: '@jinghaow_npm/dsh-session-recycle-bin',
   factory(require) {
     const React = require('react')
     const { useCallback, useEffect, useRef, useState } = React

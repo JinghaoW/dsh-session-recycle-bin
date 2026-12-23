@@ -27,19 +27,30 @@ A Windows plugin for DeepSeek Harness (DSH) that lets you remove sessions from t
 
 The plugin now follows the DSH version. The previous v1.0.0 used a different numbering scheme. If automatic updates skip this version, back up your sessions and install the ZIP manually.
 
-## Install manually
+## Ask an agent to install it (recommended)
+
+The npm release is pending. Use the ZIP below until the commands become available. Keep the @jinghaow_npm/ prefix. The unscoped package belongs to another publisher.
+
+```text
+Install the latest @jinghaow_npm/dsh-session-recycle-bin in my DSH web profile using the official npm registry https://registry.npmjs.org/. Check for older or conflicting plugins first and ask me before resolving conflicts. Verify the installed version and configuration, then tell me how to reload DSH Web.
+```
+
+## Install and update manually
+
+Run these commands in PowerShell with the DSH CLI available. Repeat the first command to update.
+
+```powershell
+dsh plugin --profile web add @jinghaow_npm/dsh-session-recycle-bin@latest --registry=https://registry.npmjs.org/
+dsh plugin --profile web list @jinghaow_npm/dsh-session-recycle-bin --depth 0
+```
+
+The second command should show the package name and version. Restart DSH Web, press Ctrl+Shift+R in the browser and look for Recycle bin at the bottom of the sidebar. Back up existing sessions and avoid enabling two copies.
+
+## Install from ZIP
 
 1. Download `dsh-session-recycle-bin-0.3.0-rc.4.zip` from [GitHub Releases](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) and extract it to a folder you plan to keep.
 2. In DSH, open **Plugins → Add plugin** and select the folder containing both `package.json` and `index.js`.
 3. Refresh the page and look for **Recycle bin** at the bottom of the sidebar. Back up important sessions before first use.
-
-## Ask DeepSeek to install it
-
-Extract the ZIP first. Replace the example path below with your folder and paste the request into a DSH conversation with `plugin_manager` enabled.
-
-> Check package.json in `C:\DSH-Plugins\session-recycle-bin` and confirm the package name is dsh-session-recycle-bin. Use plugin_manager with list_bundles to check whether it is installed. If missing, use install_bundle with that local folder as the target, then verify the installation. Ask me before granting permissions or running build scripts. Do not move or delete existing sessions.
-
-If plugin management is unavailable, follow the manual steps above.
 
 ## Test the installation
 
