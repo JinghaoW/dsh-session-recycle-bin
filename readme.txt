@@ -1,6 +1,11 @@
 DSH 会话回收站 | Session Recycle Bin
 ====================================
-dsh-session-recycle-bin 1.0.0 · DeepSeek Harness Web 插件 · MIT（见 LICENSE）
+dsh-session-recycle-bin 1.0.0 · DeepSeek Harness 插件 · 仅支持 Windows
+
+简体中文 README.md | 繁體中文 docs/README.zh-Hant.md | English docs/README.en.md
+正式版 https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest
+主分支许可证 MITNC-1.0（见 LICENSE）。v1.0.0 原始安装包附带 MIT。
+声明见 docs/DISCLAIMER.md，安全问题请按 SECURITY.md 私密报告。
 
 在侧栏把工作区会话移入回收站，之后可以恢复日志或永久删除。
 回收站按删除时间倒序显示标题、工作区、占用空间和宿主内存状态。
