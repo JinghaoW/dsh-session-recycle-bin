@@ -26,35 +26,63 @@ dsh-session-recycle-bin 0.3.0-rc.4 · DeepSeek Harness 插件 · 仅支持 Windo
 和原会话目录，查看宿主日志并核对 meta.json 与 data/。请勿自行添加
 .ready、覆盖原目录或删除临时文件。跨卷复制中断后两侧都可能有数据。
 
-让 Agent 帮你安装（推荐）
+先选择安装位置
 
-官方 npm 包：https://www.npmjs.com/package/@jinghaow_npm/dsh-session-recycle-bin。没有 dsh 命令时可用下方 ZIP。请勿省略 @jinghaow_npm/，无前缀的同名包属于其他发布者。
+Windows 桌面版用 desktop，浏览器版用 web。两者独立，装到 Web 不会让桌面版出现回收站。只需按你使用的版本操作。
 
+查看 npm 包 https://www.npmjs.com/package/@jinghaow_npm/dsh-session-recycle-bin · 请保留 @jinghaow_npm/ 前缀。无前缀的同名 npm 包由另一位作者发布。
 
-请把 @jinghaow_npm/dsh-session-recycle-bin 最新版安装到我的 DSH web profile，使用官方 npm 源 https://registry.npmjs.org/。先检查是否有同名或旧版插件，遇到冲突请先询问我。安装后检查插件版本和配置是否生效，告诉我如何重新加载。
+已有旧版？ 先备份会话和回收站，检查目标环境的「插件 → 已安装插件」。本项目旧 ZIP 的包名是 dsh-session-recycle-bin，与新版共用插件 ID。确认来源后，先卸载旧插件再切换到 npm。不要同时启用两份，也不要删除会话目录。若来源不明，先停止操作。
 
+Windows 桌面版
 
-手动安装与更新
+安装
 
-在装有 DSH CLI 的 PowerShell 中执行。更新时重复第一条命令。
+1. 至少启动一次 DeepSeek Harness，让应用初始化 desktop。在 应用 → 管理 dsh 命令… 安装或修复 Desktop 命令，记下显示的路径。
+2. 等任务结束，选择 应用 → 退出。打开新的 PowerShell，运行 Get-Command dsh -All，核对实际路径。普通 CLI 会拒绝管理 desktop。若命令冲突，用 & "Desktop 命令的实际完整路径" 替换下方每行开头的 dsh。
+3. 在应用完全退出后逐行运行。第二行应列出包名和版本。
 
+dsh plugin --profile desktop add @jinghaow_npm/dsh-session-recycle-bin@latest --registry=https://registry.npmjs.org/
+dsh plugin --profile desktop list @jinghaow_npm/dsh-session-recycle-bin --depth 0
+
+更新与重新加载
+
+- 更新：完全退出桌面版，重新执行上面两行。第一行获取最新版，第二行核对版本。
+- 重新加载：从开始菜单重新打开 DeepSeek Harness，查看侧栏底部的「回收站」。桌面版无需启动 Web 服务，也不要依赖 Ctrl+Shift+R 重新加载宿主。
+- 没有 CLI：在 插件 → 添加插件 → 安装第三方插件 输入 @jinghaow_npm/dsh-session-recycle-bin@latest，安装源选 https://registry.npmjs.org/。按提示安装后退出并重新打开应用。此处依据桌面版菜单和内置说明，未实测完整点击流程。
+
+DSH Web 浏览器版
+
+安装
+
+在运行 DSH Web 的电脑上，使用同一账户和 DSH_HOME。先保存工作并停止 Web 服务，再在 PowerShell 逐行运行。
 
 dsh plugin --profile web add @jinghaow_npm/dsh-session-recycle-bin@latest --registry=https://registry.npmjs.org/
 dsh plugin --profile web list @jinghaow_npm/dsh-session-recycle-bin --depth 0
 
+更新与重新加载
 
-第二条命令应显示插件名和版本。重启 DSH Web，在浏览器按 Ctrl+Shift+R，确认侧栏底部出现「回收站」。如已装旧版，请先备份并避免重复启用。
+- 更新：停止 Web 服务，重复上面两行，检查输出中的版本。
+- 重新加载：用原来的启动方式重启服务（默认可用 dsh --profile web），打开本次启动提供的地址。在浏览器按 Ctrl+Shift+R 强制刷新，检查侧栏底部的「回收站」。只刷新浏览器不会重启宿主。
 
-使用 ZIP 安装与测试
-----------
-1. 下载 dsh-session-recycle-bin-0.3.0-rc.4.zip 并解压，找到包含 package.json 和 index.js 的目录。
-2. 在 DSH 的「插件」页选择「添加插件」，选中上述目录，刷新页面。
-3. 新建测试会话，发送一条易识别的消息，等回复完成后置顶会话。
-4. 打开会话行的「…」菜单，选择「移入回收站…」，阅读提示并勾选确认。
+让 Agent 帮你安装
+
+把下面的请求发给能操作本机终端的 Agent。若 Agent 正在目标 DSH 内运行，请从外部终端完成停机和安装。
+
+请先问我安装到 Windows 桌面版（desktop）还是浏览器版（web），检查目标 profile 中的旧版和同名插件。遇到冲突或需要退出应用时先询问我。桌面版使用 Desktop 自带的 dsh 命令。用官方源 https://registry.npmjs.org/ 安装 @jinghaow_npm/dsh-session-recycle-bin@latest，仅修改选定的 profile。核对版本，告诉我如何重新加载并检查侧栏入口。
+
+ZIP 安装（可选）
+
+从 GitHub Release https://github.com/JinghaoW/dsh-session-recycle-bin/releases/tag/v0.3.0-rc.4 下载 dsh-session-recycle-bin-0.3.0-rc.4.zip。解压到固定文件夹 dsh-session-recycle-bin，确认其根目录有 package.json 和 index.js。在目标应用的「安装第三方插件」中输入该目录的绝对路径。保留该文件夹，按对应版本的步骤重新加载。ZIP 与 npm 任选一种。
+
+如何测试
+--------
+1. 新建测试会话，发送一条易识别的消息，等回复完成后置顶会话。
+2. 打开会话行的「…」菜单，选择「移入回收站…」，阅读提示并勾选确认。
    此操作会请求停止生成、后台任务和定时唤醒。恢复日志不会重启这些任务。
-5. 从侧栏底部打开「回收站」，选择「恢复」，核对消息、工作区和置顶状态。
+3. 从侧栏底部打开「回收站」，选择「恢复」，核对消息、工作区和置顶状态。
    如果原目录已存在，插件会拒绝覆盖。请先备份并核对两份数据。
-6. 仅对不再需要的测试条目选择「永久删除」并再次确认。此操作不可撤销。
+4. 仅对不再需要的测试条目选择「永久删除」并再次确认。此操作不可撤销。
 
 存储与隐私
 ----------
@@ -89,7 +117,4 @@ sessionsRoot 默认为根目录下的 sessions，storageDir 默认为 storages�
   node --check lib/session-bin.js
   node --check client.js
 
-v1.0.0 发布前通过 28 项自动化测试，并使用 Windows 版 DeepSeek Harness
-0.3.0-rc.4 的真实存储与工作区服务验证了移入、恢复、置顶、服务重启后
-归档和永久删除。尚未验证桌面界面、运行中取消和完整应用重启。
-更多界面说明见 docs/DETAIL.md。
+Windows + DSH 0.3.0-rc.4 实测：两个隔离 profile 均完成 npm 安装、重复执行、从本地模拟低版本更新及宿主重启。登录后回收站列表接口返回 HTTP 200。桌面版另验证了旧 ZIP 切换到 npm。未实测完整桌面窗口重启、运行中取消或两个已发布 npm 版本之间的升级。开发者可用 npm run check 检查语法。
