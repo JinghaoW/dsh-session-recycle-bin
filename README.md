@@ -4,6 +4,8 @@
 
 [![GitHub Release](https://img.shields.io/badge/GitHub%20Release-2367ba?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) [![下载 ZIP](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20ZIP-168356?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/download/v0.3.0-rc.4/dsh-session-recycle-bin-0.3.0-rc.4.zip) [![留言](https://img.shields.io/badge/%E7%95%99%E8%A8%80-7050ac?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/discussions) [![声明](https://img.shields.io/badge/%E5%A3%B0%E6%98%8E-566476?style=flat-square)](docs/DISCLAIMER.md) [![License](https://img.shields.io/badge/License-3f5065?style=flat-square)](LICENSE) [![Security](https://img.shields.io/badge/Security-a33434?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/security/policy)
 
+⭐ 如果你喜欢这个插件，欢迎给 [这个项目](https://github.com/JinghaoW/dsh-session-recycle-bin) 点个 Star！
+
 ## 这个插件能做什么？
 
 在 Windows 版 DeepSeek Harness（DSH）中，把暂时不用的会话移出侧栏，日后从回收站恢复。回收站按移入时间列出会话，显示原工作区和占用空间。确认不再需要时，可以永久删除。

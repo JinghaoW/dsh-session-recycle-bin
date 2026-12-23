@@ -4,6 +4,8 @@
 
 [![GitHub Release](https://img.shields.io/badge/GitHub%20Release-2367ba?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) [![下載 ZIP](https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%20ZIP-168356?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/download/v0.3.0-rc.4/dsh-session-recycle-bin-0.3.0-rc.4.zip) [![留言](https://img.shields.io/badge/%E7%95%99%E8%A8%80-7050ac?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/discussions) [![聲明](https://img.shields.io/badge/%E8%81%B2%E6%98%8E-566476?style=flat-square)](DISCLAIMER.md) [![License](https://img.shields.io/badge/License-3f5065?style=flat-square)](../LICENSE) [![Security](https://img.shields.io/badge/Security-a33434?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/security/policy)
 
+⭐ 如果你喜歡這個外掛，歡迎為 [這個專案](https://github.com/JinghaoW/dsh-session-recycle-bin) 點個 Star！
+
 ## 這個外掛能做什麼？
 
 在 Windows 版 DeepSeek Harness（DSH）中，將暫時不用的對話移出側邊欄，日後再從資源回收筒還原。清單依移入時間排序，顯示原工作區和占用空間。確定不再需要時，可以永久刪除。

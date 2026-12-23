@@ -4,6 +4,8 @@
 
 [![GitHub Release](https://img.shields.io/badge/GitHub%20Release-2367ba?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) [![Download ZIP](https://img.shields.io/badge/Download%20ZIP-168356?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/download/v0.3.0-rc.4/dsh-session-recycle-bin-0.3.0-rc.4.zip) [![Comments](https://img.shields.io/badge/Comments-7050ac?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/discussions) [![Disclaimer](https://img.shields.io/badge/Disclaimer-566476?style=flat-square)](DISCLAIMER.md) [![License](https://img.shields.io/badge/License-3f5065?style=flat-square)](../LICENSE) [![Security](https://img.shields.io/badge/Security-a33434?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/security/policy)
 
+⭐ If you like this plugin, please [star the project on GitHub](https://github.com/JinghaoW/dsh-session-recycle-bin)!
+
 ## What is it?
 
 A Windows plugin for DeepSeek Harness (DSH) that lets you remove sessions from the sidebar and bring them back later. The recycle bin lists recent removals first and shows each session’s workspace and size.
