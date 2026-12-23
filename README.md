@@ -2,7 +2,7 @@
 
 **简体中文** · [繁體中文](docs/README.zh-Hant.md) · [English](docs/README.en.md)
 
-[![GitHub Release](https://img.shields.io/badge/GitHub%20Release-2367ba?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) [![下载 ZIP](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20ZIP-168356?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/download/v1.0.0/dsh-session-recycle-bin-1.0.0.zip) [![留言](https://img.shields.io/badge/%E7%95%99%E8%A8%80-7050ac?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/discussions) [![声明](https://img.shields.io/badge/%E5%A3%B0%E6%98%8E-566476?style=flat-square)](docs/DISCLAIMER.md) [![License](https://img.shields.io/badge/License-3f5065?style=flat-square)](LICENSE) [![Security](https://img.shields.io/badge/Security-a33434?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/security/policy)
+[![GitHub Release](https://img.shields.io/badge/GitHub%20Release-2367ba?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) [![下载 ZIP](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20ZIP-168356?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/download/v0.3.0-rc.4/dsh-session-recycle-bin-0.3.0-rc.4.zip) [![留言](https://img.shields.io/badge/%E7%95%99%E8%A8%80-7050ac?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/discussions) [![声明](https://img.shields.io/badge/%E5%A3%B0%E6%98%8E-566476?style=flat-square)](docs/DISCLAIMER.md) [![License](https://img.shields.io/badge/License-3f5065?style=flat-square)](LICENSE) [![Security](https://img.shields.io/badge/Security-a33434?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/security/policy)
 
 ## 这个插件能做什么？
 
@@ -17,13 +17,15 @@
 | 项目 | 支持范围 |
 |---|---|
 | 操作系统 | **仅 Windows**。暂不支持 macOS 和 Linux |
-| 插件 | [v1.0.0 安装包](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/tag/v1.0.0) |
+| 插件 | [v0.3.0-rc.4 安装包](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/tag/v0.3.0-rc.4) |
 | DeepSeek Harness | 已验证 0.3.0-rc.4 的存储和工作区服务，其他版本尚未验证 |
 | 会话存储 | 每个会话独占目录的 JSONL。暂不支持 SQLite、共享目录或目录链接 |
 
+插件版本号现与 DSH 同步。旧版 v1.0.0 使用不同的编号方式。若自动更新跳过此版本，请先备份会话，再手动安装 ZIP。
+
 ## 手动安装
 
-1. 从 [GitHub Releases](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) 下载 `dsh-session-recycle-bin-1.0.0.zip`，解压到固定目录。
+1. 从 [GitHub Releases](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) 下载 `dsh-session-recycle-bin-0.3.0-rc.4.zip`，解压到固定目录。
 2. 在 DSH 打开 **插件 → 添加插件**，选择同时包含 `package.json` 和 `index.js` 的文件夹。
 3. 刷新页面，检查侧栏底部是否出现 **回收站**。首次使用前请备份重要会话。
 
@@ -41,7 +43,7 @@
 2. 将它移入回收站。确认它从工作区列表消失，并在回收站核对标题和工作区。
 3. 恢复后检查消息、工作区和置顶状态。若要验证永久删除，只对这条临时会话再次移入并二次确认删除。
 
-发布前通过 28 项自动化测试。真实运行时还验证了服务重启后的归档状态。桌面界面、生成中取消和完整应用重启尚未实测。开发者可用 `npm run check` 检查语法。
+v1.0.0 发布前通过 28 项自动化测试。真实运行时还验证了服务重启后的归档状态。桌面界面、生成中取消和完整应用重启尚未实测。开发者可用 `npm run check` 检查语法。
 
 ## 项目结构
 

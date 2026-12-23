@@ -2,7 +2,7 @@
 
 [简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · **English**
 
-[![GitHub Release](https://img.shields.io/badge/GitHub%20Release-2367ba?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) [![Download ZIP](https://img.shields.io/badge/Download%20ZIP-168356?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/download/v1.0.0/dsh-session-recycle-bin-1.0.0.zip) [![Comments](https://img.shields.io/badge/Comments-7050ac?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/discussions) [![Disclaimer](https://img.shields.io/badge/Disclaimer-566476?style=flat-square)](DISCLAIMER.md) [![License](https://img.shields.io/badge/License-3f5065?style=flat-square)](../LICENSE) [![Security](https://img.shields.io/badge/Security-a33434?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/security/policy)
+[![GitHub Release](https://img.shields.io/badge/GitHub%20Release-2367ba?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) [![Download ZIP](https://img.shields.io/badge/Download%20ZIP-168356?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/download/v0.3.0-rc.4/dsh-session-recycle-bin-0.3.0-rc.4.zip) [![Comments](https://img.shields.io/badge/Comments-7050ac?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/discussions) [![Disclaimer](https://img.shields.io/badge/Disclaimer-566476?style=flat-square)](DISCLAIMER.md) [![License](https://img.shields.io/badge/License-3f5065?style=flat-square)](../LICENSE) [![Security](https://img.shields.io/badge/Security-a33434?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/security/policy)
 
 ## What is it?
 
@@ -17,13 +17,15 @@ A Windows plugin for DeepSeek Harness (DSH) that lets you remove sessions from t
 | Component | Support |
 |---|---|
 | OS | **Windows only**. macOS and Linux are unsupported |
-| Plugin | [v1.0.0 installer ZIP](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/tag/v1.0.0) |
+| Plugin | [v0.3.0-rc.4 installer ZIP](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/tag/v0.3.0-rc.4) |
 | DeepSeek Harness | Storage and workspace services verified on 0.3.0-rc.4. Other versions are unverified |
 | Storage | JSONL with a separate directory per session. SQLite, shared directories and directory links are unsupported |
 
+The plugin now follows the DSH version. The previous v1.0.0 used a different numbering scheme. If automatic updates skip this version, back up your sessions and install the ZIP manually.
+
 ## Install manually
 
-1. Download `dsh-session-recycle-bin-1.0.0.zip` from [GitHub Releases](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) and extract it to a folder you plan to keep.
+1. Download `dsh-session-recycle-bin-0.3.0-rc.4.zip` from [GitHub Releases](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) and extract it to a folder you plan to keep.
 2. In DSH, open **Plugins → Add plugin** and select the folder containing both `package.json` and `index.js`.
 3. Refresh the page and look for **Recycle bin** at the bottom of the sidebar. Back up important sessions before first use.
 
@@ -41,7 +43,7 @@ If plugin management is unavailable, follow the manual steps above.
 2. Move it to the recycle bin. Check that it leaves the workspace list and that its title and workspace appear in the bin.
 3. Restore it and check the message, workspace and pin. To test permanent deletion, move only this disposable session back to the bin and confirm **Delete permanently**.
 
-Before release, 28 automated tests passed. A separate runtime check verified archive state after restarting the storage and workspace services. The desktop UI, cancellation during generation and a full app restart remain unverified. Developers can run `npm run check` for syntax checks.
+Before v1.0.0, 28 automated tests passed. A separate runtime check verified archive state after restarting the storage and workspace services. The desktop UI, cancellation during generation and a full app restart remain unverified. Developers can run `npm run check` for syntax checks.
 
 ## Project structure
 

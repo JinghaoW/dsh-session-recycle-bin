@@ -1,10 +1,10 @@
 DSH 会话回收站 | Session Recycle Bin
 ====================================
-dsh-session-recycle-bin 1.0.0 · DeepSeek Harness 插件 · 仅支持 Windows
+dsh-session-recycle-bin 0.3.0-rc.4 · DeepSeek Harness 插件 · 仅支持 Windows
 
 简体中文 README.md | 繁體中文 docs/README.zh-Hant.md | English docs/README.en.md
 正式版 https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest
-主分支许可证 MITNC-1.0（见 LICENSE）。v1.0.0 原始安装包附带 MIT。
+本安装包许可证 MITNC-1.0（见 LICENSE）。v1.0.0 原始安装包附带 MIT。
 声明见 docs/DISCLAIMER.md，安全问题请按 SECURITY.md 私密报告。
 
 在侧栏把工作区会话移入回收站，之后可以恢复日志或永久删除。
@@ -28,7 +28,7 @@ dsh-session-recycle-bin 1.0.0 · DeepSeek Harness 插件 · 仅支持 Windows
 
 安装与使用
 ----------
-1. 下载 dsh-session-recycle-bin-1.0.0.zip 并解压，找到包含 package.json 和 index.js 的目录。
+1. 下载 dsh-session-recycle-bin-0.3.0-rc.4.zip 并解压，找到包含 package.json 和 index.js 的目录。
 2. 在 DSH 的「插件」页选择「添加插件」，选中上述目录，刷新页面。
 3. 新建测试会话，发送一条易识别的消息，等回复完成后置顶会话。
 4. 打开会话行的「…」菜单，选择「移入回收站…」，阅读提示并勾选确认。
@@ -70,7 +70,7 @@ sessionsRoot 默认为根目录下的 sessions，storageDir 默认为 storages�
   node --check lib/session-bin.js
   node --check client.js
 
-发布前通过 28 项自动化测试，并使用 Windows 版 DeepSeek Harness
+v1.0.0 发布前通过 28 项自动化测试，并使用 Windows 版 DeepSeek Harness
 0.3.0-rc.4 的真实存储与工作区服务验证了移入、恢复、置顶、服务重启后
 归档和永久删除。尚未验证桌面界面、运行中取消和完整应用重启。
 更多界面说明见 docs/DETAIL.md。
