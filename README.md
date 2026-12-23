@@ -1,6 +1,6 @@
 # dsh-session-recycle-bin — 会话回收站
 
-**v1.0.0** · [MIT License](LICENSE) · [安装与故障处理](readme.txt)
+**v1.0.0** · MITNC License](LICENSE) · [安装与故障处理](readme.txt)
 
 为 DeepSeek Harness 的工作区会话列表增加可恢复的删除功能。
 
