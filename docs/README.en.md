@@ -12,6 +12,8 @@ A Windows plugin for DeepSeek Harness (DSH) that lets you remove sessions from t
 
 **Restore** → Open **Recycle bin** at the bottom of the sidebar → Choose a session → **Restore**. The plugin refuses to overwrite an existing directory.
 
+![Select a session, choose Move to recycle bin, confirm safe exit, then restore or permanently delete the session from the recycle bin.](session-recycle-bin-workflow.png)
+
 ## Supported versions
 
 | Component | Support |
