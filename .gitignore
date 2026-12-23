@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.dsh/
+.env
+.env.*
+*.log
+*.jsonl
+*.jsonl.zstd
+.staging-*/
+*.tgz
+Thumbs.db
+.DS_Store

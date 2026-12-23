@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "会话回收站",
+    "description": "安全退出工作区会话并将其移入可恢复的回收站，支持从回收站恢复或永久删除。",
+    "detail": "docs/DETAIL.md"
+  }
+}

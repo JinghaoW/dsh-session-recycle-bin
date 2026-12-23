@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Session recycle bin",
+    "description": "Safely exit a workspace session, move it to a restorable recycle bin, and restore or permanently delete bin entries.",
+    "detail": "docs/DETAIL.md"
+  }
+}
