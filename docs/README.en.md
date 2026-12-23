@@ -22,12 +22,12 @@ A Windows plugin for DeepSeek Harness (DSH) that lets you remove sessions from t
 |---|---|
 | OS | **Windows only**. macOS and Linux are unsupported |
 | Plugin | [v0.3.0-rc.4 installer ZIP](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/tag/v0.3.0-rc.4) |
-| DeepSeek Harness | Desktop and Web hosts verified on 0.3.0-rc.4. Other versions are unverified |
+| DeepSeek Harness | Desktop host verified on 0.3.0-rc.4. Other versions are unverified |
 | Storage | JSONL with a separate directory per session. SQLite, shared directories and directory links are unsupported |
 
-## Choose where to install
+## Before installing
 
-Windows Desktop uses **`desktop`**. The browser version uses **`web`**. Installing into one profile does not enable the plugin in the other. Follow the instructions for the app you use.
+Only the DeepSeek Harness desktop app for Windows is supported. Use the desktop profile.
 
 [View the npm package](https://www.npmjs.com/package/@jinghaow_npm/dsh-session-recycle-bin). Keep the `@jinghaow_npm/` prefix. A different publisher owns the unscoped npm package.
 
@@ -49,31 +49,15 @@ dsh plugin --profile desktop list @jinghaow_npm/dsh-session-recycle-bin --depth 
 ### Update and reload
 
 - **Update** — Exit Desktop and repeat both lines. The first installs the latest version and the second checks it.
-- **Reload** — Reopen DeepSeek Harness from the Start menu and look for **Recycle bin** at the bottom of the sidebar. Desktop needs no separate Web service. Do not rely on `Ctrl+Shift+R` to restart its host.
+- **Reload** — Reopen DeepSeek Harness from the Start menu and look for **Recycle bin** at the bottom of the sidebar.
 - **Without a CLI** — Open **Plugins → Add plugin → Install a third-party plugin**. Enter `@jinghaow_npm/dsh-session-recycle-bin@latest` and select `https://registry.npmjs.org/` as the registry. Install, exit and reopen the app. These menu steps reflect the bundled documentation and were not tested end to end.
-
-## DSH Web in a browser
-
-### Install
-
-On the computer running DSH Web, use the same account and `DSH_HOME`. Save your work, stop the Web service and run these lines separately in PowerShell.
-
-```powershell
-dsh plugin --profile web add @jinghaow_npm/dsh-session-recycle-bin@latest --registry=https://registry.npmjs.org/
-dsh plugin --profile web list @jinghaow_npm/dsh-session-recycle-bin --depth 0
-```
-
-### Update and reload
-
-- **Update** — Stop the Web service, repeat both lines and check the version.
-- **Reload** — Restart the service as usual (default command `dsh --profile web`) and open the new startup URL. Press `Ctrl+Shift+R` in the browser and check for **Recycle bin** at the bottom of the sidebar. Refreshing the page alone does not restart the host.
 
 ## Ask an agent to install it
 
 Send this to an agent with terminal access. If the agent runs inside the target DSH instance, use an external terminal for shutdown and installation.
 
 ```text
-Ask whether I use Windows Desktop (desktop) or the browser (web). Check the target profile for older or conflicting plugins. Ask before resolving conflicts or closing the app. For Desktop use its bundled dsh command. Install @jinghaow_npm/dsh-session-recycle-bin@latest from https://registry.npmjs.org/ in the selected profile only. Verify the version and explain how to reload and check the sidebar.
+Use only the Windows Desktop profile (desktop). Check the target profile for older or conflicting plugins. Ask before resolving conflicts or closing the app. For Desktop use its bundled dsh command. Install @jinghaow_npm/dsh-session-recycle-bin@latest from https://registry.npmjs.org/ in the selected profile only. Verify the version and explain how to reload and check the sidebar.
 ```
 
 ## Optional ZIP installation
@@ -86,7 +70,7 @@ Download `dsh-session-recycle-bin-0.3.0-rc.4.zip` from the [GitHub release](http
 2. Move it to the recycle bin. Check that it leaves the workspace list and that its title and workspace appear in the bin.
 3. Restore it and check the message, workspace and pin. To test permanent deletion, move only this disposable session back to the bin and confirm **Delete permanently**.
 
-Tested on Windows with DSH 0.3.0-rc.4 in isolated profiles. Both hosts passed npm installation, repeat installation, an update from a simulated older local package and a host restart. The authenticated recycle bin endpoint returned HTTP 200. Desktop also passed migration from the legacy ZIP to npm. Full desktop window relaunch, cancellation during generation and upgrades between two published npm versions remain untested. Run `npm run check` for syntax checks.
+Tested on Windows with DSH 0.3.0-rc.4 in an isolated desktop profile. The Desktop host passed npm installation, repeat installation, an update from a simulated older local package and a host restart. The authenticated recycle bin endpoint returned HTTP 200. Desktop also passed migration from the legacy ZIP to npm. Full desktop window relaunch, cancellation during generation and upgrades between two published npm versions remain untested. Run `npm run check` for syntax checks.
 
 ## Project structure
 

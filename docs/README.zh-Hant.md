@@ -24,12 +24,12 @@
 |---|---|
 | 作業系統 | **僅支援 Windows**。目前不支援 macOS 和 Linux |
 | 外掛 | [v0.3.0-rc.4 安裝包](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/tag/v0.3.0-rc.4) |
-| DeepSeek Harness | 已驗證 0.3.0-rc.4 的 Desktop 與 Web 服務，其他版本尚未驗證 |
+| DeepSeek Harness | 已驗證 0.3.0-rc.4 的 桌面服務，其他版本尚未驗證 |
 | 對話儲存 | 每個對話獨立目錄的 JSONL。不支援 SQLite、共用目錄或目錄連結 |
 
-## 先選擇安裝位置
+## 安裝前準備
 
-Windows 桌面版使用 **`desktop`**，瀏覽器版使用 **`web`**。兩者各自管理外掛，安裝到 Web 不會讓桌面版出現資源回收筒。請依使用環境選擇一組指令。
+僅支援 Windows 版 DeepSeek Harness 桌面用戶端。安裝時使用 desktop 設定。
 
 [查看 npm 套件](https://www.npmjs.com/package/@jinghaow_npm/dsh-session-recycle-bin) · 請保留 `@jinghaow_npm/` 前綴。無前綴的同名 npm 套件由其他作者發布。
 
@@ -51,31 +51,15 @@ dsh plugin --profile desktop list @jinghaow_npm/dsh-session-recycle-bin --depth 
 ### 更新與重新載入
 
 - **更新**：完全結束桌面版，再次執行上面兩行。第一行取得最新版，第二行核對版本。
-- **重新載入**：從開始功能表重新開啟 DeepSeek Harness，查看側邊欄底部的資源回收筒。桌面版不必啟動 Web 服務，也請勿依賴 `Ctrl+Shift+R` 重新載入主程式。
+- **重新載入**：從開始功能表重新開啟 DeepSeek Harness，查看側邊欄底部的資源回收筒。
 - **沒有 CLI**：在 **外掛 → 新增外掛 → 安裝第三方外掛** 輸入 `@jinghaow_npm/dsh-session-recycle-bin@latest`，安裝來源選 `https://registry.npmjs.org/`。安裝後結束並重新開啟應用程式。此處依據桌面版選單與內建說明，未實測完整點選流程。
-
-## DSH Web 瀏覽器版
-
-### 安裝
-
-在執行 DSH Web 的電腦使用相同帳號與 `DSH_HOME`。儲存工作並停止 Web 服務，再於 PowerShell 逐行執行。
-
-```powershell
-dsh plugin --profile web add @jinghaow_npm/dsh-session-recycle-bin@latest --registry=https://registry.npmjs.org/
-dsh plugin --profile web list @jinghaow_npm/dsh-session-recycle-bin --depth 0
-```
-
-### 更新與重新載入
-
-- **更新**：停止 Web 服務，重複上面兩行並核對版本。
-- **重新載入**：依原本方式重新啟動服務（預設可用 `dsh --profile web`），開啟此次啟動提供的網址。在瀏覽器按 `Ctrl+Shift+R` 強制重新整理，確認側邊欄底部出現資源回收筒。只重新整理瀏覽器不會重啟主程式。
 
 ## 請 Agent 協助安裝
 
 將以下請求傳給可操作本機終端機的 Agent。若 Agent 在目標 DSH 內執行，請從外部終端機完成停機與安裝。
 
 ```text
-請先問我要安裝到 Windows 桌面版（desktop）還是瀏覽器版（web），檢查目標 profile 中的舊版及同名外掛。遇到衝突或需要結束應用程式時請先詢問我。桌面版使用 Desktop 隨附的 dsh 指令。使用官方來源 https://registry.npmjs.org/ 安裝 @jinghaow_npm/dsh-session-recycle-bin@latest，只修改選定的 profile。核對版本並告訴我如何重新載入及檢查側邊欄入口。
+請只為 Windows 桌面版（desktop）安裝，檢查目標 profile 中的舊版及同名外掛。遇到衝突或需要結束應用程式時請先詢問我。桌面版使用 Desktop 隨附的 dsh 指令。使用官方來源 https://registry.npmjs.org/ 安裝 @jinghaow_npm/dsh-session-recycle-bin@latest，只修改選定的 profile。核對版本並告訴我如何重新載入及檢查側邊欄入口。
 ```
 
 ## ZIP 安裝（選用）
@@ -88,7 +72,7 @@ dsh plugin --profile web list @jinghaow_npm/dsh-session-recycle-bin --depth 0
 2. 將它移入資源回收筒。確認工作區清單中已看不到它，再到資源回收筒核對標題與工作區。
 3. 還原後檢查訊息、工作區與置頂狀態。若要測試永久刪除，請只將這段臨時對話再次移入並二次確認刪除。
 
-Windows + DSH 0.3.0-rc.4 實測：兩個隔離 profile 均完成 npm 安裝、重複執行、從本機模擬舊版更新與主程式服務重啟。登入後資源回收筒清單介面回傳 HTTP 200。桌面版另驗證舊 ZIP 切換至 npm。未實測完整桌面視窗重啟、產生回覆時取消或兩個已發布 npm 版本之間的升級。開發者可用 `npm run check` 檢查語法。
+Windows + DSH 0.3.0-rc.4 實測：在隔離的 desktop 設定中完成 npm 安裝、重複執行、從本機模擬舊版更新與主程式服務重啟。登入後資源回收筒清單介面回傳 HTTP 200。桌面版另驗證舊 ZIP 切換至 npm。未實測完整桌面視窗重啟、產生回覆時取消或兩個已發布 npm 版本之間的升級。開發者可用 `npm run check` 檢查語法。
 
 ## 專案結構
 

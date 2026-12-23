@@ -26,9 +26,9 @@ dsh-session-recycle-bin 0.3.0-rc.4 · DeepSeek Harness 插件 · 仅支持 Windo
 和原会话目录，查看宿主日志并核对 meta.json 与 data/。请勿自行添加
 .ready、覆盖原目录或删除临时文件。跨卷复制中断后两侧都可能有数据。
 
-先选择安装位置
+安装前准备
 
-Windows 桌面版用 desktop，浏览器版用 web。两者独立，装到 Web 不会让桌面版出现回收站。只需按你使用的版本操作。
+仅支持 Windows 上的 DeepSeek Harness 桌面客户端。安装时使用 desktop 配置。
 
 查看 npm 包 https://www.npmjs.com/package/@jinghaow_npm/dsh-session-recycle-bin · 请保留 @jinghaow_npm/ 前缀。无前缀的同名 npm 包由另一位作者发布。
 
@@ -48,28 +48,14 @@ dsh plugin --profile desktop list @jinghaow_npm/dsh-session-recycle-bin --depth 
 更新与重新加载
 
 - 更新：完全退出桌面版，重新执行上面两行。第一行获取最新版，第二行核对版本。
-- 重新加载：从开始菜单重新打开 DeepSeek Harness，查看侧栏底部的「回收站」。桌面版无需启动 Web 服务，也不要依赖 Ctrl+Shift+R 重新加载宿主。
+- 重新加载：从开始菜单重新打开 DeepSeek Harness，查看侧栏底部的「回收站」。
 - 没有 CLI：在 插件 → 添加插件 → 安装第三方插件 输入 @jinghaow_npm/dsh-session-recycle-bin@latest，安装源选 https://registry.npmjs.org/。按提示安装后退出并重新打开应用。此处依据桌面版菜单和内置说明，未实测完整点击流程。
-
-DSH Web 浏览器版
-
-安装
-
-在运行 DSH Web 的电脑上，使用同一账户和 DSH_HOME。先保存工作并停止 Web 服务，再在 PowerShell 逐行运行。
-
-dsh plugin --profile web add @jinghaow_npm/dsh-session-recycle-bin@latest --registry=https://registry.npmjs.org/
-dsh plugin --profile web list @jinghaow_npm/dsh-session-recycle-bin --depth 0
-
-更新与重新加载
-
-- 更新：停止 Web 服务，重复上面两行，检查输出中的版本。
-- 重新加载：用原来的启动方式重启服务（默认可用 dsh --profile web），打开本次启动提供的地址。在浏览器按 Ctrl+Shift+R 强制刷新，检查侧栏底部的「回收站」。只刷新浏览器不会重启宿主。
 
 让 Agent 帮你安装
 
 把下面的请求发给能操作本机终端的 Agent。若 Agent 正在目标 DSH 内运行，请从外部终端完成停机和安装。
 
-请先问我安装到 Windows 桌面版（desktop）还是浏览器版（web），检查目标 profile 中的旧版和同名插件。遇到冲突或需要退出应用时先询问我。桌面版使用 Desktop 自带的 dsh 命令。用官方源 https://registry.npmjs.org/ 安装 @jinghaow_npm/dsh-session-recycle-bin@latest，仅修改选定的 profile。核对版本，告诉我如何重新加载并检查侧栏入口。
+请仅为 Windows 桌面版（desktop）安装，检查目标 profile 中的旧版和同名插件。遇到冲突或需要退出应用时先询问我。桌面版使用 Desktop 自带的 dsh 命令。用官方源 https://registry.npmjs.org/ 安装 @jinghaow_npm/dsh-session-recycle-bin@latest，仅修改选定的 profile。核对版本，告诉我如何重新加载并检查侧栏入口。
 
 ZIP 安装（可选）
 
@@ -117,4 +103,4 @@ sessionsRoot 默认为根目录下的 sessions，storageDir 默认为 storages�
   node --check lib/session-bin.js
   node --check client.js
 
-Windows + DSH 0.3.0-rc.4 实测：两个隔离 profile 均完成 npm 安装、重复执行、从本地模拟低版本更新及宿主重启。登录后回收站列表接口返回 HTTP 200。桌面版另验证了旧 ZIP 切换到 npm。未实测完整桌面窗口重启、运行中取消或两个已发布 npm 版本之间的升级。开发者可用 npm run check 检查语法。
+Windows + DSH 0.3.0-rc.4 实测：在隔离的 desktop 配置中完成 npm 安装、重复执行、从本地模拟低版本更新及宿主重启。登录后回收站列表接口返回 HTTP 200。桌面版另验证了旧 ZIP 切换到 npm。未实测完整桌面窗口重启、运行中取消或两个已发布 npm 版本之间的升级。开发者可用 npm run check 检查语法。
