@@ -4,6 +4,8 @@
 
 [![npm](https://img.shields.io/npm/v/@jinghaow_npm/dsh-session-recycle-bin/latest?style=flat-square&logo=npm)](https://www.npmjs.com/package/@jinghaow_npm/dsh-session-recycle-bin) [![GitHub Release](https://img.shields.io/badge/GitHub%20Release-2367ba?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest) [![Download ZIP](https://img.shields.io/badge/Download%20ZIP-168356?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/download/v0.3.0-rc.4/dsh-session-recycle-bin-0.3.0-rc.4.zip) [![Comments](https://img.shields.io/badge/Comments-7050ac?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/discussions) [![Disclaimer](https://img.shields.io/badge/Disclaimer-566476?style=flat-square)](DISCLAIMER.md) [![License](https://img.shields.io/badge/License-3f5065?style=flat-square)](../LICENSE) [![Security](https://img.shields.io/badge/Security-a33434?style=flat-square)](https://github.com/JinghaoW/dsh-session-recycle-bin/security/policy)
 
+> **[The latest Windows desktop release is available](https://github.com/JinghaoW/dsh-session-recycle-bin/releases/latest).** If you run into a problem, please [open an issue](https://github.com/JinghaoW/dsh-session-recycle-bin/issues/new) with the plugin version and steps to reproduce it.
+
 ⭐ If you like this plugin, please [star the project on GitHub](https://github.com/JinghaoW/dsh-session-recycle-bin)!
 
 ## What is it?
